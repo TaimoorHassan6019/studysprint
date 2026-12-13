@@ -8,6 +8,7 @@ import { missingEnvVars } from "@/lib/supabase";
 import { AddCardForm } from "./AddCardForm";
 import { LoadError, SetupNotice } from "./SetupNotice";
 import { StudyButton } from "./StudyButton";
+import { ui } from "./ui";
 
 export async function DeckDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -28,12 +29,14 @@ export async function DeckDetails({ params }: { params: Promise<{ id: string }> 
 
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">{deck.name}</h1>
-          <p>{formatCardCount(cards.length)}</p>
+      <header className="grid gap-6 border-b border-ink pb-8 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-8">
+          <h1 className="break-words text-4xl font-bold tracking-tight md:text-6xl">{deck.name}</h1>
+          <p className="mt-2 tabular-nums text-muted">{formatCardCount(cards.length)}</p>
         </div>
-        <StudyButton deckId={deck.id} cardCount={cards.length} />
+        <div className="md:col-span-4 md:justify-self-end">
+          <StudyButton deckId={deck.id} cardCount={cards.length} />
+        </div>
       </header>
       <AddCardForm deckId={deck.id} />
       <CardList cards={cards} />
@@ -41,22 +44,37 @@ export async function DeckDetails({ params }: { params: Promise<{ id: string }> 
   );
 }
 
+/** The deck's cards as a table; the box number is set as a large numeral. */
 function CardList({ cards }: { cards: Card[] }) {
-  if (cards.length === 0) return <p>No cards yet.</p>;
   return (
-    <section aria-labelledby="cards-heading" className="flex flex-col gap-2">
-      <h2 id="cards-heading" className="text-xl font-semibold">
+    <section aria-labelledby="cards-heading" className={ui.section}>
+      <h2 id="cards-heading" className={ui.sectionHeading}>
         Cards
       </h2>
-      <ul className="flex flex-col divide-y border-y">
-        {cards.map((card) => (
-          <li key={card.id} className="grid grid-cols-[1fr_1fr_auto] gap-4 py-3">
-            <span>{card.front}</span>
-            <span>{card.back}</span>
-            <span className="tabular-nums">Box {card.box}</span>
-          </li>
-        ))}
-      </ul>
+      <div className={ui.sectionBody}>
+        {cards.length === 0 ? (
+          <p className="text-muted">No cards yet.</p>
+        ) : (
+          <table className="w-full table-fixed border-collapse text-left">
+            <thead>
+              <tr className="border-b border-ink text-sm">
+                <th scope="col" className="w-[45%] pb-2 pr-3 font-bold">Front</th>
+                <th scope="col" className="pb-2 pr-3 font-bold">Back</th>
+                <th scope="col" className="w-14 pb-2 text-right font-bold">Box</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cards.map((card) => (
+                <tr key={card.id} className="border-b border-rule align-top">
+                  <td className="break-words py-3 pr-3 font-bold">{card.front}</td>
+                  <td className="break-words py-3 pr-3">{card.back}</td>
+                  <td className="numeral py-3 text-right text-4xl">{card.box}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
     </section>
   );
 }
