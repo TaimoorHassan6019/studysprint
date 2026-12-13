@@ -10,3 +10,5 @@ coverage
 next-env.d.ts
 *.pem
 npm-debug.log*
+/out/
+/build
