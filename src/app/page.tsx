@@ -1,22 +1,32 @@
 import { Suspense } from "react";
 import { DeckList } from "@/components/DeckList";
 import { NewDeckForm } from "@/components/NewDeckForm";
+import { ui } from "@/components/ui";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-10">
-      <header>
-        <h1 className="text-3xl font-bold">StudySprint</h1>
-        <p>Flashcards with Leitner boxes.</p>
+    <main className={ui.page}>
+      <header className="flex flex-col gap-3">
+        <h1 className="text-5xl font-bold tracking-tight md:text-8xl">StudySprint</h1>
+        <p className="text-lg text-muted">Flashcards with Leitner boxes.</p>
       </header>
-      <NewDeckForm />
-      <section aria-labelledby="decks-heading" className="flex flex-col gap-3">
-        <h2 id="decks-heading" className="text-xl font-semibold">
+
+      <section className={ui.section}>
+        <h2 className={ui.sectionHeading}>New deck</h2>
+        <div className={ui.sectionBody}>
+          <NewDeckForm />
+        </div>
+      </section>
+
+      <section aria-labelledby="decks-heading" className={ui.section}>
+        <h2 id="decks-heading" className={ui.sectionHeading}>
           Decks
         </h2>
-        <Suspense fallback={<p>Loading decks…</p>}>
-          <DeckList />
-        </Suspense>
+        <div className={ui.sectionBody}>
+          <Suspense fallback={<p className="text-muted">Loading decks…</p>}>
+            <DeckList />
+          </Suspense>
+        </div>
       </section>
     </main>
   );

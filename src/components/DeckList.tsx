@@ -20,16 +20,21 @@ export async function DeckList() {
     return <LoadError message={(err as Error).message} />;
   }
 
-  if (decks.length === 0) return <p>No decks yet. Create your first one above.</p>;
+  if (decks.length === 0) return <p className="text-muted">No decks yet. Create your first one above.</p>;
 
   return (
-    <ul className="flex flex-col divide-y border-y">
+    <ul className="border-b border-rule">
       {decks.map((deck) => (
-        <li key={deck.id} className="flex items-baseline justify-between gap-4 py-3">
-          <Link href={`/decks/${deck.id}`} className="font-medium underline-offset-4 hover:underline">
-            {deck.name}
+        <li key={deck.id} className="border-t border-rule first:border-t-0">
+          <Link
+            href={`/decks/${deck.id}`}
+            className="group grid grid-cols-[1fr_auto] items-baseline gap-4 py-4"
+          >
+            <span className="break-words text-2xl font-bold tracking-tight group-hover:text-accent">
+              {deck.name}
+            </span>
+            <span className="tabular-nums text-muted">{formatCardCount(deck.cardCount)}</span>
           </Link>
-          <span className="shrink-0 tabular-nums">{formatCardCount(deck.cardCount)}</span>
         </li>
       ))}
     </ul>

@@ -8,6 +8,7 @@ import { orderForSession } from "@/lib/leitner";
 import { missingEnvVars } from "@/lib/supabase";
 import { LoadError, SetupNotice } from "./SetupNotice";
 import { StudySession, type StudyCard } from "./StudySession";
+import { ui } from "./ui";
 
 export async function StudyLoader({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -29,10 +30,10 @@ export async function StudyLoader({ params }: { params: Promise<{ id: string }> 
   const deckHref = `/decks/${deck.id}`;
   if (cards.length === 0) {
     return (
-      <section className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold">{deck.name}</h1>
-        <p>Add a card to start studying</p>
-        <Link href={deckHref} className="self-start underline underline-offset-4">
+      <section className="flex flex-col gap-4 border-t border-ink pt-4">
+        <h1 className="break-words text-4xl font-bold tracking-tight">{deck.name}</h1>
+        <p className="text-lg text-muted">Add a card to start studying</p>
+        <Link href={deckHref} className={`${ui.secondary} self-start`}>
           Back to deck
         </Link>
       </section>

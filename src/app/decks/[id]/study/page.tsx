@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import { StudyLoader } from "@/components/StudyLoader";
+import { ui } from "@/components/ui";
 
 export default function StudyPage({ params }: PageProps<"/decks/[id]/study">) {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-10">
-      <Suspense fallback={<p>Loading cards…</p>}>
+    <main className={`${ui.page} max-w-3xl`}>
+      <Suspense fallback={<p className="text-muted">Loading cards…</p>}>
         <StudyLoader params={params} />
       </Suspense>
     </main>

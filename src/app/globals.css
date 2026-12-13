@@ -1,7 +1,34 @@
 @import "tailwindcss";
 
-body {
-  background: #ffffff;
-  color: #171717;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+/* Swiss style (frontend-design skill): white surface, one sans family,
+   one accent (Swiss Red), 1px hairline rules, left-aligned type,
+   numerals used as part of the composition. */
+@theme {
+  --color-paper: #ffffff;
+  --color-panel: #f7f7f8;
+  --color-ink: #111111;
+  --color-muted: #55555f;
+  --color-rule: #d6d6dc;
+  --color-accent: #e4002b;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Big condensed numerals: box numbers and the session score. */
+@utility numeral {
+  font-weight: 700;
+  font-stretch: condensed;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
 }
