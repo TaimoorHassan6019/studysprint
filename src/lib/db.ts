@@ -60,3 +60,16 @@ export async function insertCard(deckId: string, front: string, back: string): P
   const { error } = await getSupabase().from("cards").insert({ deck_id: deckId, front, back });
   if (error) throw new Error(`Could not save card: ${error.message}`);
 }
+
+/** The card's saved box, or null if there's no such card. */
+export async function getCardBox(cardId: string): Promise<number | null> {
+  if (!isId(cardId)) return null;
+  const { data, error } = await getSupabase().from("cards").select("box").eq("id", cardId).maybeSingle();
+  if (error) throw new Error(`Could not load card: ${error.message}`);
+  return data ? (data as { box: number }).box : null;
+}
+
+export async function updateCardBox(cardId: string, box: number): Promise<void> {
+  const { error } = await getSupabase().from("cards").update({ box }).eq("id", cardId);
+  if (error) throw new Error(`Could not save card: ${error.message}`);
+}

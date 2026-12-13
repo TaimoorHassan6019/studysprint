@@ -2,7 +2,8 @@
 // Server actions: the browser calls these, but they run on the server, so
 // they can validate input and talk to the database with the secret key.
 import { refresh } from "next/cache";
-import { insertCard, insertDeck, isId } from "@/lib/db";
+import { getCardBox, insertCard, insertDeck, isId, updateCardBox } from "@/lib/db";
+import { moveCard } from "@/lib/leitner";
 import { validateCard, validateDeckName, type CardErrors } from "@/lib/validation";
 
 export type DeckFormState = { name: string; error?: string };
@@ -47,4 +48,23 @@ export async function createCard(
   }
   refresh(); // reload the card list and counts
   return { front: "", back: "" };
+}
+
+export type SaveAnswerResult = { ok: true; box: number } | { ok: false; error: string };
+
+// Called by study mode when the student clicks Next card. The browser only says
+// which card and whether the final verdict was right; the server reads the
+// saved box and applies the Leitner move, so a browser can't set any box it likes.
+export async function saveAnswer(cardId: string, isRight: boolean): Promise<SaveAnswerResult> {
+  if (!isId(cardId) || typeof isRight !== "boolean") return { ok: false, error: "Invalid answer." };
+  try {
+    const box = await getCardBox(cardId);
+    if (box === null) return { ok: false, error: "This card no longer exists." };
+    const newBox = moveCard(box, isRight);
+    await updateCardBox(cardId, newBox);
+    return { ok: true, box: newBox };
+  } catch (err) {
+    console.error(err);
+    return { ok: false, error: "Couldn't save your answer. Please try again." };
+  }
 }
