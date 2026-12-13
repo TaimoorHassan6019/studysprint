@@ -22,3 +22,21 @@ function checkText(raw: string, label: string, max: number): Validated {
 export function validateDeckName(raw: string): Validated {
   return checkText(raw, "Deck name", DECK_NAME_MAX);
 }
+
+export const CARD_TEXT_MAX = 200;
+
+export type CardInput = { front: string; back: string };
+export type CardErrors = { front?: string; back?: string };
+export type ValidatedCard = { ok: true; value: CardInput } | { ok: false; errors: CardErrors };
+
+/** Checks front and back together, so the form can show every error at once. */
+export function validateCard(input: CardInput): ValidatedCard {
+  const front = checkText(input.front, "Front", CARD_TEXT_MAX);
+  const back = checkText(input.back, "Back", CARD_TEXT_MAX);
+  if (front.ok && back.ok) return { ok: true, value: { front: front.value, back: back.value } };
+
+  const errors: CardErrors = {};
+  if (!front.ok) errors.front = front.error;
+  if (!back.ok) errors.back = back.error;
+  return { ok: false, errors };
+}
