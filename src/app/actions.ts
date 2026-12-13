@@ -2,8 +2,8 @@
 // Server actions: the browser calls these, but they run on the server, so
 // they can validate input and talk to the database with the secret key.
 import { refresh } from "next/cache";
-import { insertDeck } from "@/lib/db";
-import { validateDeckName } from "@/lib/validation";
+import { insertCard, insertDeck, isId } from "@/lib/db";
+import { validateCard, validateDeckName, type CardErrors } from "@/lib/validation";
 
 export type DeckFormState = { name: string; error?: string };
 
@@ -21,4 +21,30 @@ export async function createDeck(_prev: DeckFormState, formData: FormData): Prom
   }
   refresh(); // reload the deck list with the new deck
   return { name: "" };
+}
+
+export type CardFormState = { front: string; back: string; errors?: CardErrors; formError?: string };
+
+// deckId is bound in the form (createCard.bind(null, deckId)); it still comes
+// from the browser, so it's checked here before use.
+export async function createCard(
+  deckId: string,
+  _prev: CardFormState,
+  formData: FormData,
+): Promise<CardFormState> {
+  const front = String(formData.get("front") ?? "");
+  const back = String(formData.get("back") ?? "");
+  if (!isId(deckId)) return { front, back, formError: "Deck not found" };
+
+  const result = validateCard({ front, back });
+  if (!result.ok) return { front, back, errors: result.errors };
+
+  try {
+    await insertCard(deckId, result.value.front, result.value.back);
+  } catch (err) {
+    console.error(err);
+    return { front, back, formError: "Couldn't save the card. Please try again." };
+  }
+  refresh(); // reload the card list and counts
+  return { front: "", back: "" };
 }

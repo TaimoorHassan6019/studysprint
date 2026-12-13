@@ -4,11 +4,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { listDecks, type DeckSummary } from "@/lib/db";
 import { missingEnvVars } from "@/lib/supabase";
+import { formatCardCount } from "@/lib/format";
 import { LoadError, SetupNotice } from "./SetupNotice";
-
-export function formatCardCount(count: number): string {
-  return `${count} ${count === 1 ? "card" : "cards"}`;
-}
 
 export async function DeckList() {
   await connection(); // wait for a real request: never run this at build time
