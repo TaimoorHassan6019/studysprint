@@ -1,0 +1,12 @@
+.env*
+node_modules
+.next
+.vercel
+.DS_Store
+
+# Extra build and tooling output
+coverage
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+npm-debug.log*
