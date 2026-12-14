@@ -2,6 +2,8 @@
 
 A small flashcard app. Create decks, add cards (question on the front, answer on the back), and study them with **Leitner boxes**: a right answer moves a card up a box (to box 5 at most), a wrong answer sends it back to box 1, and lower boxes are studied first.
 
+**Live:** https://studysprint-ashy.vercel.app
+
 Built with Next.js (App Router, TypeScript), Tailwind, Supabase Postgres and Vitest, and deployed on Vercel. No login, no AI, no paid services.
 
 - PRD: [`.scratch/studysprint/PRDandTickets/PRD.md`](.scratch/studysprint/PRDandTickets/PRD.md)
