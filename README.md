@@ -4,8 +4,9 @@ A small flashcard app. Create decks, add cards (question on the front, answer on
 
 Built with Next.js (App Router, TypeScript), Tailwind, Supabase Postgres and Vitest, and deployed on Vercel. No login, no AI, no paid services.
 
-- PRD: [`.scratch/studysprint/spec.md`](.scratch/studysprint/spec.md)
-- Tickets: [`.scratch/studysprint/issues/`](.scratch/studysprint/issues/)
+- PRD: [`.scratch/studysprint/PRDandTickets/PRD.md`](.scratch/studysprint/PRDandTickets/PRD.md)
+- Tickets: [`.scratch/studysprint/PRDandTickets/`](.scratch/studysprint/PRDandTickets/) (files `01-` to `05-`)
+- Reflection: [`docs/reflection.md`](docs/reflection.md)
 - Decisions from the planning interview: [`docs/studysprint-decisions.md`](docs/studysprint-decisions.md)
 
 ## Run it on your computer

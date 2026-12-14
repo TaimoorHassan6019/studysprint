@@ -12,3 +12,6 @@ next-env.d.ts
 npm-debug.log*
 /out/
 /build
+
+# Zipped copies made for uploading (same files as the folders)
+*.zip
